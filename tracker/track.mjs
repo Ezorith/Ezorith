@@ -48,25 +48,6 @@ await Promise.all(Object.entries(SOURCES).map(async ([id, count]) => {
 }));
 
 /* ---- Pictures ---- */
-// The portfolio's own icons (js/icons.js there)
-const ICONS = {
-  duolingo: [
-    "..#.........", "..#######...", "..#########.", "..#########.", "..#########.", "..#########.",
-    "..##..#####.", "..#.........", "..#.........", "..#.........", ".###........", "#####......."],
-  tryhackme: [
-    "...######...", "..########..", ".##########.", ".##########.", ".#..####..#.", ".#..####..#.",
-    ".#..####..#.", ".####..####.", "..########..", "..#.#..#.#..", "..#.#..#.#..", "...######..."],
-  credly: [
-    "............", ".....##.....", "...######...", ".##########.", "############", ".##########.",
-    "...######.#.", "..#..##..##.", "..##....###.", "..########.#", "...######..#", "............"],
-  discord: [
-    "............", ".##########.", "############", "############", "##.##.##.###", "############",
-    "############", ".##########.", "..###.......", "..##........", "..#.........", "............"],
-  xbox: [
-    "............", "............", "..###..###..", ".##########.", "###.######.#", "##...###.#.#",
-    "###.######.#", "############", "####....####", "###......###", ".#........#.", "............"],
-};
-
 const THEMES = {
   dark: { text: "#f0f6fc", muted: "#9198a1", line: "#3d444d", accent: "#4493f8" },
   light: { text: "#1f2328", muted: "#59636e", line: "#d1d9e0", accent: "#0969da" },
@@ -75,7 +56,8 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const show = (v) => (typeof v === "number" ? v.toLocaleString("en-US") : String(v));
 
-const icon = (id, x, y, color) => `<path fill="${color}" d="${ICONS[id].flatMap((row, j) => [...row].map((c, i) => (c === "#" ? `M${x + i * 2} ${y + j * 2}h2v2h-2z` : ""))).join("")}"/>`;
+// The sites' own favicons, built in because a picture in a README can't load another file
+const icon = (id, x, y) => `<image x="${x}" y="${y}" width="24" height="24" href="data:image/png;base64,${readFileSync(`${ROOT}tracker/icons/${id}.png`, "base64")}"/>`;
 const text = (s, x, y, size, color, weight = 400) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}">${escape(s)}</text>`;
 const picture = (w, h, inside) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><g font-family="${FONT}">${inside}</g></svg>\n`;
 
@@ -93,7 +75,7 @@ const row = [
   { id: "xbox", name: "Xbox", value: xbox.gamerscore, unit: "gamerscore", url: `https://www.xbox.com/play/user/${encodeURIComponent(xbox.name)}` },
   { id: "discord", name: "Discord", value: settings.discord && "Message me", unit: "opens Discord", link: true, url: `https://discord.com/users/${settings.discord}` },
 ].filter((c) => c.value || c.value === 0).map(({ id, name, value, unit, url, link }) => linked(id, url, `${name}: ${show(value)}${link ? "" : ` ${unit}`}`,
-  (t) => picture(COLUMN, 106, `<path d="M.5 4v88" stroke="${t.line}"/>` + icon(id, 14, 4, t.accent) + text(name, 46, 21, 14, t.muted)
+  (t) => picture(COLUMN, 106, `<path d="M.5 4v88" stroke="${t.line}"/>` + icon(id, 14, 4) + text(name, 46, 21, 14, t.muted)
     + text(show(value), 14, 60, 23, link ? t.accent : t.text, 600) + text(unit, 14, 84, 14, t.muted))));
 
 /* ---- Files ---- */

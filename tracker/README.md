@@ -9,6 +9,8 @@ newer and [Git](https://git-scm.com), and nothing else.
 | TryHackMe, Xbox | Typed into `settings.json`. `null` hides one |
 | Discord | Only a link |
 
+The icons in `icons/` are each site's own favicon.
+
 If a service doesn't answer, its last number stays. To try it without publishing:
 
 ```powershell
