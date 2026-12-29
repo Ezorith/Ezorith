@@ -49,8 +49,8 @@ await Promise.all(Object.entries(SOURCES).map(async ([id, count]) => {
 
 /* ---- Pictures ---- */
 const THEMES = {
-  dark: { text: "#f0f6fc", muted: "#9198a1", line: "#3d444d", accent: "#4493f8" },
-  light: { text: "#1f2328", muted: "#59636e", line: "#d1d9e0", accent: "#0969da" },
+  dark: { text: "#f0f6fc", muted: "#9198a1", accent: "#4493f8" },
+  light: { text: "#1f2328", muted: "#59636e", accent: "#0969da" },
 };
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif";
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -75,8 +75,8 @@ const row = [
   { id: "xbox", name: "Xbox", value: xbox.gamerscore, unit: "gamerscore", url: `https://www.xbox.com/play/user/${encodeURIComponent(xbox.name)}` },
   { id: "discord", name: "Discord", value: settings.discord && "Message me", unit: "opens Discord", link: true, url: `https://discord.com/users/${settings.discord}` },
 ].filter((c) => c.value || c.value === 0).map(({ id, name, value, unit, url, link }) => linked(id, url, `${name}: ${show(value)}${link ? "" : ` ${unit}`}`,
-  (t) => picture(COLUMN, 106, `<path d="M.5 4v88" stroke="${t.line}"/>` + icon(id, 14, 4) + text(name, 46, 21, 14, t.muted)
-    + text(show(value), 14, 60, 23, link ? t.accent : t.text, 600) + text(unit, 14, 84, 14, t.muted))));
+  (t) => picture(COLUMN, 106, icon(id, 0, 4) + text(name, 32, 21, 14, t.muted)
+    + text(show(value), 0, 60, 23, link ? t.accent : t.text, 600) + text(unit, 0, 84, 14, t.muted))));
 
 /* ---- Files ---- */
 mkdirSync(ROOT + "stats", { recursive: true });
