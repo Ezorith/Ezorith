@@ -7,9 +7,9 @@ newer and [Git](https://git-scm.com), and nothing else.
 | --- | --- |
 | Duolingo, Credly | Read from the public profile. Neither address is documented, so they can change |
 | TryHackMe, Xbox | Typed into `settings.json`. `null` hides one |
-| Discord | Only a link |
+| Email | Only a link, to the address in `settings.json` |
 
-The icons in `icons/` are each site's own favicon.
+The icons in `icons/` are each site's own favicon, and an envelope for the email.
 
 If a service doesn't answer, its last number stays. To try it without publishing:
 

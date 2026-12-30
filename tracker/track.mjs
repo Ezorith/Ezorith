@@ -56,7 +56,7 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const show = (v) => (typeof v === "number" ? v.toLocaleString("en-US") : String(v));
 
-// The sites' own favicons, built in because a picture in a README can't load another file
+// The sites' own favicons and an envelope, built in because a picture in a README can't load another file
 const icon = (id, x, y) => `<image x="${x}" y="${y}" width="24" height="24" href="data:image/png;base64,${readFileSync(`${ROOT}tracker/icons/${id}.png`, "base64")}"/>`;
 const text = (s, x, y, size, color, weight = 400) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}">${escape(s)}</text>`;
 const picture = (w, h, inside) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><g font-family="${FONT}">${inside}</g></svg>\n`;
@@ -73,8 +73,8 @@ const row = [
   { id: "tryhackme", name: "TryHackMe", value: thm.ranking, unit: "ranking", url: `https://tryhackme.com/p/${encodeURIComponent(thm.name)}` },
   { id: "credly", name: "Credly", value: numbers.credly, unit: "badges", url: `https://www.credly.com/users/${settings.credly}` },
   { id: "xbox", name: "Xbox", value: xbox.gamerscore, unit: "gamerscore", url: `https://www.xbox.com/play/user/${encodeURIComponent(xbox.name)}` },
-  { id: "discord", name: "Discord", value: settings.discord && "Message me", unit: "opens Discord", link: true, url: `https://discord.com/users/${settings.discord}` },
-].filter((c) => c.value || c.value === 0).map(({ id, name, value, unit, url, link }) => linked(id, url, `${name}: ${show(value)}${link ? "" : ` ${unit}`}`,
+  { id: "email", name: "Email", value: settings.email && "Email me", unit: settings.email, link: true, url: `mailto:${settings.email}` },
+].filter((c) => c.value || c.value === 0).map(({ id, name, value, unit, url, link }) => linked(id, url, link ? `${value} at ${unit}` : `${name}: ${show(value)} ${unit}`,
   (t) => picture(COLUMN, 106, icon(id, 0, 4) + text(name, 32, 21, 14, t.muted)
     + text(show(value), 0, 60, 23, link ? t.accent : t.text, 600) + text(unit, 0, 84, 14, t.muted))));
 
